@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Film-Hitster</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <h1 class="logo">Film-Hitster</h1>
+
+    <section id="stage" class="stage" hidden>
+      <div id="frame" class="frame">
+        <div id="player"></div>
+        <!-- Eget lock som döljer spelaren när inget klipp spelas (titel, pausvy, slutskärm) -->
+        <div id="cover" class="cover">
+          <p id="msg" class="msg" role="status"></p>
+          <button id="startBtn" class="btn primary" type="button" hidden>▶ Starta klipp</button>
+        </div>
+      </div>
+      <div class="controls">
+        <button id="replayBtn" class="btn" type="button" disabled>↻ Spela om</button>
+        <button id="answerBtn" class="btn primary" type="button">Visa svar</button>
+      </div>
+      <section id="answer" class="answer" hidden aria-live="polite">
+        <p id="ansTitle" class="ans-title"></p>
+        <p id="ansYear" class="ans-year"></p>
+      </section>
+    </section>
+
+    <p id="notice" class="notice" role="alert" hidden></p>
+  </main>
+  <script src="clips.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

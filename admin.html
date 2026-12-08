@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Film-Hitster – admin</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .wrap{width:100%;display:grid;gap:16px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:16px}
+    label{display:block;font-size:.9rem;color:var(--muted);margin-top:10px}
+    input,select,textarea{width:100%;font:inherit;padding:10px;background:#0f070a;color:var(--cream);border:1px solid var(--line);border-radius:4px}
+    .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+    table{width:100%;border-collapse:collapse;font-size:.95rem}
+    td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+    .acts{display:flex;gap:6px;flex-wrap:wrap}
+    .acts .btn{padding:6px 12px;min-height:36px;font-size:.85rem}
+    #qr{background:#fff;padding:12px;display:inline-block;border-radius:4px}
+    #qr img,#qr canvas{display:block}
+    .err{color:#ff9b8a;min-height:1.4em}
+    .small{color:var(--muted);font-size:.85rem}
+    .tablewrap{overflow-x:auto}
+  </style>
+</head>
+<body>
+<main class="app">
+  <h1 class="logo">Admin</h1>
+  <div class="wrap">
+    <p class="card small">Ändringar sparas i den här webbläsaren. Klicka <b>Exportera clips.js</b> och ersätt filen i repot för att publicera dem. Adminsidan är inte lösenordsskyddad – ta bort admin.html från repot när du är klar om du vill dölja den.</p>
+
+    <form id="form" class="card" autocomplete="off">
+      <b id="formTitle">Lägg till film</b>
+      <div class="row">
+        <div><label for="fId">ID</label><input id="fId" required pattern="[A-Za-z0-9_\-]{1,32}"></div>
+        <div><label for="fAspect">Bildförhållande</label>
+          <select id="fAspect"><option>16:9</option><option>4:3</option><option>21:9</option><option>9:16</option><option>1:1</option><option>2.35:1</option></select></div>
+      </div>
+      <label for="fUrl">YouTube-länk (eller video-ID)</label><input id="fUrl" required>
+      <div class="row">
+        <div><label for="fStart">Start (sek eller m:ss)</label><input id="fStart" required></div>
+        <div><label for="fEnd">Slut (sek eller m:ss)</label><input id="fEnd" required></div>
+        <div><label for="fYear">Årtal</label><input id="fYear" type="number" min="1880" max="2100" required></div>
+      </div>
+      <label for="fTitle">Filmtitel</label><input id="fTitle" required>
+      <p id="err" class="err" role="alert"></p>
+      <div class="acts"><button class="btn primary" type="submit">Spara film</button><button id="cancel" class="btn" type="button" hidden>Avbryt redigering</button></div>
+    </form>
+
+    <div class="card">
+      <label for="base" style="margin-top:0">Spelets webbadress (index.html)</label><input id="base">
+      <div class="tablewrap"><table><thead><tr><th>ID</th><th>Titel</th><th>År</th><th>Tid</th><th></th></tr></thead><tbody id="list"></tbody></table></div>
+    </div>
+
+    <div id="qrCard" class="card" hidden>
+      <b id="qrTitle"></b><p id="qrUrl" class="small" style="word-break:break-all"></p>
+      <div id="qr"></div>
+      <div class="acts" style="margin-top:10px"><button id="qrDl" class="btn primary" type="button">Ladda ner PNG</button></div>
+    </div>
+
+    <div class="card">
+      <div class="acts"><button id="exp" class="btn primary" type="button">Exportera clips.js</button>
+        <button id="copy" class="btn" type="button">Kopiera</button><button id="dl" class="btn" type="button">Ladda ner</button>
+        <button id="reset" class="btn" type="button">Återställ från clips.js</button></div>
+      <textarea id="out" rows="10" readonly style="margin-top:10px"></textarea>
+    </div>
+  </div>
+</main>
+<!-- Lättviktigt QR-bibliotek (MIT). Kan även laddas ner och läggas lokalt i repot. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="clips.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
