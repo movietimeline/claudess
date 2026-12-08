@@ -5,6 +5,14 @@
   const el = { stage: $('stage'), frame: $('frame'), cover: $('cover'), msg: $('msg'), start: $('startBtn'),
     replay: $('replayBtn'), answer: $('answerBtn'), ans: $('answer'), title: $('ansTitle'), year: $('ansYear'), notice: $('notice') };
 
+  /* Svart remsa över spelarens titelfält. SHIELD_PERCENT = höjd i % av ramen (0 = av).
+     SHIELD_SECONDS = hur länge efter uppspelningsstart den ligger kvar (0 = hela klippet). */
+  const SHIELD_PERCENT = 14, SHIELD_SECONDS = 0;
+  const shield = $('shield');
+  shield.style.height = SHIELD_PERCENT + '%';
+  shield.hidden = SHIELD_PERCENT === 0;
+  let shieldTimer = null;
+
   let player = null, ready = false, poll = null, finished = false, started = false, ratio = 16 / 9, clip = null;
 
   /* ---------- Hjälpfunktioner ---------- */
@@ -89,6 +97,7 @@
   function play() {
     if (!ready) return;
     finished = false; started = false;
+    shield.hidden = SHIELD_PERCENT === 0;
     setCover('Laddar klipp …', false);
     player.loadVideoById({ videoId: clip.youtubeId, startSeconds: clip.start, endSeconds: clip.end });
   }
@@ -97,6 +106,7 @@
     const S = YT.PlayerState;
     if (e.data === S.PLAYING) {
       started = true;
+      if (SHIELD_PERCENT && SHIELD_SECONDS > 0) { clearTimeout(shieldTimer); shieldTimer = setTimeout(() => { shield.hidden = true; }, SHIELD_SECONDS * 1000); }
       el.cover.classList.add('hidden');
       clearInterval(poll);
       poll = setInterval(tick, 100); // extra säkerhet utöver endSeconds
